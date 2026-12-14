@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>LinkNest — Bookmark Saver</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="LinkNest home"><span class="brand-icon">↗</span><span>linknest<span class="brand-dot">.</span></span></a>
+    <div class="side-label">YOUR LIBRARY</div>
+    <nav id="category-nav" aria-label="Bookmark categories">
+      <button class="nav-link active" data-category="all"><span>▦</span> All bookmarks <span class="nav-count" id="count-all">0</span></button>
+      <button class="nav-link" data-category="favorites"><span>♥</span> Favorites <span class="nav-count" id="count-favorites">0</span></button>
+      <button class="nav-link" data-category="Work"><span>▤</span> Work</button>
+      <button class="nav-link" data-category="Learning"><span>⌘</span> Learning</button>
+      <button class="nav-link" data-category="Entertainment"><span>▷</span> Entertainment</button>
+      <button class="nav-link" data-category="Tools"><span>⚒</span> Tools</button>
+      <button class="nav-link" data-category="Personal"><span>♡</span> Personal</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="storage-card"><span class="storage-icon">✦</span><strong>Your links, organized.</strong><p>Save useful websites now and find them in seconds later.</p></div>
+      <div class="side-foot"><span class="status-dot"></span> Saved privately in this browser</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="header">
+      <div><p class="eyebrow">YOUR PERSONAL LINK LIBRARY</p><h1 id="page-title">All bookmarks</h1><p class="subtitle">A home for all the things you want to remember.</p></div>
+      <button class="add-btn" id="add-bookmark"><span>＋</span> Save a link</button>
+    </header>
+
+    <section class="welcome-card">
+      <div class="welcome-copy"><span class="welcome-label">YOUR DIGITAL BOOKSHELF</span><h2>Good links deserve<br> a good home.</h2><p>Collect articles, videos, tools and inspiration in one tidy place.</p><button class="welcome-btn" id="welcome-add">＋ Save your first link</button></div>
+      <div class="welcome-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-card art-card-back">✦</div><div class="art-card art-card-front"><div class="art-chain">↗</div><span>LINK SAVED</span><strong>One click away.</strong><div class="art-lines"><i></i><i></i><i></i></div></div><div class="sparkle sparkle-one">✦</div><div class="sparkle sparkle-two">✧</div></div>
+    </section>
+
+    <section class="toolbar">
+      <div class="section-heading"><div><h2 id="section-title">Your bookmarks</h2><p id="result-count">0 links saved</p></div></div>
+      <div class="tools"><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Search your links..." aria-label="Search bookmarks"><kbd>⌘ K</kbd></label><select id="sort" aria-label="Sort bookmarks"><option value="newest">Recently added</option><option value="oldest">Oldest first</option><option value="az">Name A–Z</option></select></div>
+    </section>
+
+    <section class="bookmark-grid" id="bookmark-grid" aria-live="polite"></section>
+    <section class="empty-state" id="empty-state"><div class="empty-icon">↗</div><h3>No links here yet</h3><p>Save a website you love, and it will show up here.</p><button class="add-btn" id="empty-add">＋ Save a link</button></section>
+
+    <footer class="footer"><span>LinkNest © <span id="year"></span></span><div><button id="export-btn">Export links</button><button id="import-btn">Import links</button><input type="file" id="import-file" accept="application/json,.json" hidden></div></footer>
+  </main>
+
+  <dialog id="bookmark-dialog" class="modal">
+    <form id="bookmark-form">
+      <div class="modal-head"><div><p class="eyebrow">ADD TO YOUR LIBRARY</p><h2 id="modal-title">Save a bookmark</h2></div><button class="close-btn" type="button" id="close-dialog" aria-label="Close">×</button></div>
+      <label class="field">Website title<input id="title" maxlength="100" required placeholder="e.g. Learn JavaScript"></label>
+      <label class="field">Website URL<input id="url" type="url" required placeholder="https://example.com"></label>
+      <div class="field-row"><label class="field">Category<select id="category"><option>Work</option><option>Learning</option><option>Entertainment</option><option>Tools</option><option>Personal</option><option>Other</option></select></label><label class="field">Tag <span class="optional">(optional)</span><input id="tag" maxlength="24" placeholder="e.g. read later"></label></div>
+      <label class="field">Notes <span class="optional">(optional)</span><textarea id="notes" rows="3" maxlength="300" placeholder="Why do you want to keep this link?"></textarea></label>
+      <label class="favorite-check"><input type="checkbox" id="favorite"> <span>♥</span> Add to favorites</label>
+      <input type="hidden" id="bookmark-id">
+      <div class="modal-actions"><button type="button" class="cancel-btn" id="cancel-dialog">Cancel</button><button class="add-btn" type="submit">Save bookmark</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
